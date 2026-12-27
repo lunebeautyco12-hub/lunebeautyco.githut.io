@@ -1,0 +1,774 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lune Beauty.Co - Catálogo de Maquillaje</title>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      color: #3b2329;
+      margin: 0;
+      padding: 20px;
+
+      /* --- FONDO DE LA PÁGINA SIN RECORTES --- */
+      background-color: #f4e8ec;
+      background-image: url('fondo.jpg');
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.16);
+    }
+
+    /* --- LOGO DEL NEGOCIO --- */
+    .logo {
+      display: block;
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      border-radius: 70%;
+      margin: 0 auto 10px auto;
+      border: 3px solid #e6c7d0;
+      background-color: #fdf6f8;
+    }
+
+    h1 { text-align: center; margin: 5px 0; }
+    .subtitle { text-align: center; color: #8d5868; font-size: 14px; margin-bottom: 18px; }
+
+    /* --- FOTO DE PORTADA CENTRADA Y COMPLETA --- */
+    .foto-portada {
+      display: block;
+      width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin: 0 auto 18px auto;
+      background-color: #f9edf1;
+    }
+
+    /* --- BARRA DE NAVEGACIÓN RÁPIDA --- */
+    .nav-categorias {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      text-decoration: none;
+      background-color: #f8eaf0;
+      color: #5a2d3c;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1px solid #e2c2ce;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .nav-btn:hover {
+      background-color: #8c465c;
+      color: #ffffff;
+    }
+
+    /* --- SECCIÓN DE PROMOCIONES --- */
+    .promo-box {
+      background-color: #fff0f5;
+      border: 2px dashed #d46a8e;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .promo-box h3 { margin: 0 0 5px 0; color: #9e2a52; font-size: 16px; }
+    .promo-box p { margin: 0; font-size: 13px; color: #4f2c37; }
+
+    /* --- TARJETA DE FIDELIDAD --- */
+    .fidelidad-box {
+      background-color: #fdf6f8;
+      border: 1px solid #e6c7d0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .fidelidad-box h3 {
+      margin: 0 0 5px 0;
+      font-size: 16px;
+      color: #3b2329;
+    }
+    .fidelidad-box p {
+      margin: 0 0 12px 0;
+      font-size: 13px;
+      color: #704855;
+    }
+    .sellos {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sello {
+      width: 34px;
+      height: 34px;
+      line-height: 34px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      border: 2px dashed #cfa3b2;
+      font-weight: bold;
+      font-size: 13px;
+      color: #8d5868;
+    }
+    .sello.marcado {
+      background-color: #8c465c;
+      border-style: solid;
+      border-color: #8c465c;
+      color: #ffffff;
+    }
+    .sello.premio {
+      background-color: #fff0f5;
+      border-style: solid;
+      border-color: #d46a8e;
+      color: #9e2a52;
+    }
+    .btn-sello, .btn-reiniciar {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 5px 4px 0 4px;
+      font-size: 13px;
+    }
+    .btn-sello {
+      background-color: #8c465c;
+      color: #ffffff;
+    }
+    .btn-reiniciar {
+      background-color: #f8eaf0;
+      color: #5a2d3c;
+      border: 1px solid #e2c2ce;
+    }
+
+    h2 {
+      border-bottom: 2px solid #e6c7d0;
+      padding-bottom: 5px;
+      margin-top: 25px;
+      color: #5a2d3c;
+    }
+
+    /* --- TARJETA DE CADA PRODUCTO --- */
+    .producto {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f4e6eb;
+    }
+    .producto-img {
+      display: block;
+      width: 65px;
+      height: 65px;
+      object-fit: contain;
+      border-radius: 10px;
+      background-color: #f9edf1;
+      flex-shrink: 0;
+    }
+    .producto-info {
+      flex: 1;
+    }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      font-size: 15px;
+      gap: 8px;
+    }
+    .item label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      flex-wrap: wrap;
+    }
+    .desc {
+      font-size: 13px;
+      color: #704855;
+      margin: 4px 0 0 0;
+    }
+
+    /* --- ETIQUETAS (BADGES) --- */
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 7px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+    .badge-popular { background-color: #d46a8e; color: #ffffff; }
+    .badge-nuevo { background-color: #5b8c5a; color: #ffffff; }
+    .badge-fresco { background-color: #3a86a8; color: #ffffff; }
+
+    /* --- ESTILO PARA PRODUCTO AGOTADO --- */
+    .producto.agotado {
+      opacity: 0.55;
+    }
+    .producto.agotado .producto-img {
+      filter: grayscale(80%);
+    }
+    .producto.agotado label {
+      cursor: not-allowed;
+    }
+    .badge-agotado {
+      background-color: #7a7a7a;
+      color: #ffffff;
+    }
+
+    /* --- RESUMEN Y OPCIONES DE ENTREGA / PAGO --- */
+    .resumen-box {
+      background-color: #fdf6f8;
+      border: 1px solid #e6c7d0;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 22px;
+      font-size: 13px;
+      color: #3b2329;
+    }
+    .resumen-total {
+      margin-top: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #5a2d3c;
+    }
+    .opciones-grupo {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #e6c7d0;
+    }
+    .opciones-titulo {
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #5a2d3c;
+    }
+    .opciones-lista {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .opciones-lista label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      background-color: #ffffff;
+      border: 1px solid #e2c2ce;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+    .btn-limpiar {
+      margin-top: 12px;
+      padding: 6px 12px;
+      background-color: #f8eaf0;
+      color: #5a2d3c;
+      border: 1px solid #e2c2ce;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-limpiar:hover {
+      background-color: #e6c7d0;
+    }
+
+    /* --- BOTÓN DE WHATSAPP --- */
+    .btn-contacto {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background-color: #25D366;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 16px;
+      box-sizing: border-box;
+      transition: background-color 0.2s;
+    }
+    .btn-contacto:hover { background-color: #1ebe57; }
+
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: #704855;
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px solid #e6c7d0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- LOGO -->
+    <img src="logo.jpg" alt="Logo de Lune Beauty.Co" class="logo">
+
+    <h1>Lune Beauty.Co</h1>
+    <p class="subtitle">Maquillaje y básicos diarios de belleza</p>
+
+    <!-- PORTADA -->
+    <img src="logo.jpg" alt="Foto de portada del catálogo" class="foto-portada">
+
+    <!-- BOTONES DE NAVEGACIÓN RÁPIDA -->
+    <div class="nav-categorias">
+      <a href="#ROSTRO" class="nav-btn">ROSTRO</a>
+      <a href="#LABIOS" class="nav-btn">LABIOS</a>
+      <a href="#Geles" class="nav-btn">Geles </a>
+      <a href="#Rubores" class="nav-btn">Rubores </a>
+    </div>
+
+    <!-- PROMOCIÓN DEL DÍA AGOTADO -->
+    <div class="promo-box">
+      <h3>Promoción del día</h3>
+      <p><strong>Dúo Diario:</strong> Gloss hidratante + Rubor en crema por <strong>$125</strong></p>
+    </div>
+
+    <!-- TARJETA DE FIDELIDAD CON NIP DE PRUEBA (1234) -->
+    <div class="fidelidad-box">
+      <h3>Tarjeta de Cliente Frecuente</h3>
+      <p>Acumula <strong>6 compras</strong> y obtén un <strong>detalle de regalo en la 7.ª</strong> (NIP de prueba: <strong>1234</strong>).</p>
+
+      <div class="sellos" id="contenedor-sellos">
+        <span class="sello" data-num="1">1</span>
+        <span class="sello" data-num="2">2</span>
+        <span class="sello" data-num="3">3</span>
+        <span class="sello" data-num="4">4</span>
+        <span class="sello" data-num="5">5</span>
+        <span class="sello" data-num="6">6</span>
+        <span class="sello premio" id="sello-premio">★</span>
+      </div>
+
+      <p id="mensaje-fidelidad" style="font-weight:bold; margin-top:10px;"></p>
+
+      <button type="button" class="btn-sello" onclick="agregarSello()">+ Agregar 1 sello</button>
+      <button type="button" class="btn-reiniciar" onclick="reiniciarSellos()">Canjear / Reiniciar</button>
+    </div>
+
+<!-- CATEGORÍA 1: ROSTRO -->
+    <h2 id="ROSTRO">ROSTRO</h2>
+
+
+        <div class="producto">
+      <img src="1.jpg" alt="e.l.f. Camo Concealer" class="producto-img">
+      <div class="producto-info"> 
+        <div class="item">
+          <label>
+            <input type="checkbox" class="check-prod" data-nombre="1. e.l.f. Camo Concealar" data-precio="210">
+            <span>1. e.l.f. Camo Concealer <span class="badge badge-popular">Más vendido</span></span>
+          </label>
+          <span>$210</span>
+        </div>
+        <p class="desc">Corrector Liquido acabado mate ayuda a crubir ojeras TONO-Olivia Osuro.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="12.jpg" alt="Hydrating Camo Concealer" class="producto-img">
+      <div class="producto-info">
+        <div class="item">
+          <label>
+            <input type="checkbox" class="check-prod" data-nombre="2. Hydrating Camo Cancealer" data-precio="250">
+            <span>2. Hydrating Camo Concealer</span>
+          </label>
+          <span>$250</span>
+        </div>
+        <p class="desc">TONO- Beige Medio.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="2.jpg" alt="Soft Glam Satin FOUNDATION" class="producto-img">
+      <div class="producto-info">
+        <div class="item">
+          <label>
+            <input type="checkbox" class="check-prod" data-nombre="3. Soft Glam Satin FOUNDATION" data-precio="290">
+            <span>3. Soft Glam Satin FOUNDATION</span>
+          </label>
+          <span>$290</span>
+        </div>
+        <p class="desc">TONO- 12 Fair Warm * Claro calido.</p>
+      </div>
+    </div>
+
+<!-- CATEGORÍA 2: LABIOS -->
+    <h2 id="LABIOS">LABIOS</h2>
+
+    <div class="producto">
+      <img src="3.jpg" alt="Glossy Lip Stain" class="producto-img">
+      <div class="producto-info">
+        <div class="item">
+          <label>
+            <input type="checkbox" class="check-prod" data-nombre="4. Iluminador líquido" data-precio="220">
+            <span>4. Glossy Lip Stain <span class="badge badge-nuevo">Nuevo</span></span>
+          </label>
+          <span>$220</span>
+        </div>
+        <p class="desc">Malva Rosado calido.</p>
+      </div>
+    </div>
+
+        <div class="producto">
+      <img src="6.jpg" alt="COOKIES N DREAMS LIP GLOSS" class="producto-img">
+      <div class="producto-info">
+        <div class="item">
+          <label>
+            <input type="checkbox" class="check-prod" data-nombre="5. Máscara de pestañas" data-precio="180">
+            <span>5. COOKIES N DREAMS LIP GLOSS <span class="badge badge-popular">Más vendido</span></span>
+          </label>
+          <span>$180</span>
+        </div>
+        <p class="desc">TONO- blanco Translucido Con aceite de Coco.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="9.jpg" alt="SQUEEZE ME LIP BALM" class="producto-img">
+      <div class="producto-info">
+        <div class="item">
+          <label>
+            <input type="checkbox" class="check-prod" data-nombre="6. SQUEEZE ME LIP BALM" data-precio="220">
+            <span>6. SQUEEZE ME LIP BALM</span>
+          </label>
+          <span>$220</span>
+        </div>
+        <p class="desc">TONO- VAINILLA HIDRATA Y SUAVIZA CON BRILLO COMODO.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="10.jpg" alt="POUT CLOUD LIP PLUMPING PEN" class="producto-img">
+      <div class="producto-info">
+        <div class="item">
+          <label>
+            <input type="checkbox" class="check-prod" data-nombre="7. POUT CLOUD LIP PLUMPING PEN" data-precio="220">
+            <span>7. POUT CLOUD LIP PLUMPING PEN <span class="badge badge-fresco">Práctico</span></span>
+          </label>
+          <span>$220</span>
+        </div>
+        <p class="desc">TONO- DURAZNO CLARO / PLUMA LABIAL APORTA APARENCIA JUGOSA.</p>
+      </div>
+    </div>
+
+    <!-- CATEGORÍA 3: Geles -->
+    <h2 id="Geles">Geles</h2>
+
+    <div class="producto">
+      <img src="4.jpg" alt="Stay Cool Primer Stick" class="producto-img">
+      <div class="producto-info">
+        <div class="item">
+          <label>
+            <input type="checkbox" class="check-prod" data-nombre="8. Stay Cool Primer Stick" data-precio="250">
+            <span>8. Stay Cool Primer Stick <span class="badge badge-popular">Más vendido</span></span>
+          </label>
+          <span>$250</span>
+        </div>
+        <p class="desc"> Tono- Traansparente / refresca la piel antes del maquillaje.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="5.jpg" alt="SKIN Superclarify Gel" class="producto-img">
+      <div class="producto-info">
+        <div class="item">
+          <label>
+            <input type="checkbox" class="check-prod" data-nombre="9. SKIN Superclarify Gel" data-precio="190">
+            <span>9. SKIN Superclarify Gel</span>
+          </label>
+          <span>$190</span>
+        </div>
+        <p class="desc">Limpiador facial diario de gel con niacinamida y lavanda.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="6.jpg" alt="Hydrating Face Primer" class="producto-img">
+      <div class="producto-info">
+        <div class="item">
+          <label>
+            <input type="checkbox" class="check-prod" data-nombre="10. Hydrating Face Primer" data-precio="210">
+            <span>10. Hydrating Face Primer <span class="badge badge-nuevo">Nuevo</span></span>
+          </label>
+          <span>$210</span>
+        </div>
+        <p class="desc">Prebase Idratante de 14ml.</p>
+      </div>
+    </div>
+
+<!-- CATEGORÍA 4: Rubores -->
+    <h2 id="Rubores">RUbores</h2>
+
+    <div class="producto">
+      <img src="7.jpg" alt="Monochromatic Multi Stick" class="producto-img">
+      <div class="producto-info">
+        <div class="item">
+          <label>
+            <input type="checkbox" class="check-prod" data-nombre="11. Monochromatic Multi Stick" data-precio="75">
+            <span>11. Monochromatic Multi Stick</span>
+          </label>
+          <span>$75</span>
+        </div>
+        <p class="desc">Barra Cremosa que se transforma en polvo. TONO. Frambuesa.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="11.jpg" alt="Halo Glow Blush Beauty Wand/ los dos" class="producto-img">
+      <div class="producto-info">
+        <div class="item">
+          <label>
+            <input type="checkbox" class="check-prod" data-nombre="12. Halo Glow Blush Beauty Wand" data-precio="430" disabled>
+            <span>12. Halo Glow Blush Beauty Wand <span class="badge badge-Disponible">ULTIMO</span></span>
+          </label>
+          <span>$430</span>
+        </div>
+        <p class="desc">rubor liquido luminoso con aplicar de esponja/ Aplicador cusshion tip ayuda a definir los rasgos con sombras.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="14.jpg" alt="Ultimate Blending Brush" class="producto-img">
+      <div class="producto-info">
+        <div class="item">
+          <label>
+            <input type="checkbox" class="check-prod" data-nombre="13. Ultimate Blending Brush" data-precio="250">
+            <span>13. Ultimate Blending Brush</span>
+          </label>
+          <span>$250</span>
+        </div>
+        <p class="desc">Brocha Densa de cabezal ancho y cercas sueaves.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="15.jpg" alt="Instant Lift Brow Pencil" class="producto-img">
+      <div class="producto-info">
+        <div class="item">
+          <label>
+            <input type="checkbox" class="check-prod" data-nombre="14. Instant Lift Brow Pencil" data-precio="200">
+            <span>14. Instant Lift Brow Pencil <span class="badge badge-nuevo">Nuevo</span></span>
+          </label>
+          <span>$200</span>
+        </div>
+        <p class="desc">Lapiz doble punta para definir y rellenar cejas.</p>
+      </div>
+    </div>
+
+    <div class="producto">
+      <img src="dior.jpg" alt="Set dior trio" class="producto-img">
+      <div class="producto-info">
+        <div class="item">
+          <label>
+            <input type="checkbox" class="check-prod" data-nombre="15. Set dior trio" data-precio="1300">
+            <span>15. Set de brochas básicas <span class="badge badge ">Más vendido</span></span>
+          </label>
+          <span>$1300</span>
+        </div>
+        <p class="desc"> Tono- 001.</p>
+      </div>
+    </div>
+
+    <!-- RESUMEN DE SELECCIÓN, ENTREGA Y PAGO -->
+    <div class="resumen-box" id="resumen-pedido">
+      <div><strong>Productos seleccionados:</strong> <span id="texto-seleccion">Ninguno todavía.</span></div>
+      <div class="resumen-total">Total estimado: $<span id="total-pedido">0</span></div>
+
+      <!-- TIPO DE ENTREGA -->
+      <div class="opciones-grupo">
+        <div class="opciones-titulo">Tipo de entrega:</div>
+        <div class="opciones-lista">
+          <label>
+            <input type="radio" name="entrega" value="Retiro en punto acordado" checked>
+            Retiro en punto acordado
+          </label>
+          <label>
+            <input type="radio" name="entrega" value="Entrega a domicilio">
+            Entrega a domicilio
+          </label>
+        </div>
+      </div>
+
+      <!-- MÉTODO DE PAGO -->
+      <div class="opciones-grupo">
+        <div class="opciones-titulo">Método de pago:</div>
+        <div class="opciones-lista">
+          <label>
+            <input type="radio" name="pago" value="Efectivo" checked>
+            Efectivo
+          </label>
+          <label>
+            <input type="radio" name="pago" value="Transferencia">
+            Transferencia
+          </label>
+          <label>
+            <input type="radio" name="pago" value="Depósito">
+            Depósito
+          </label>
+        </div>
+      </div>
+
+      <button type="button" class="btn-limpiar" onclick="limpiarSeleccion()">Limpiar selección</button>
+    </div>
+
+    <!-- BOTÓN DE WHATSAPP -->
+    <a href="#" class="btn-contacto" onclick="enviarPorWhatsApp(); return false;">
+      Enviar pedido por WhatsApp
+    </a>
+
+    <div class="footer">
+      <p>Horario: Lun a Sáb | 9:00 a.m. - 7:00 p.m.</p>
+      <p>Zona o punto de entrega: [Tehuacan, TEPANCO DE LOPEZ]</p>
+    </div>
+  </div>
+
+  <script>
+    // --- TARJETA DE FIDELIDAD ---
+    const NIP_CORRECTO = "1234";
+    let sellos = parseInt(localStorage.getItem('sellosLuneBeauty')) || 0;
+
+    function actualizarTarjeta() {
+      const circulos = document.querySelectorAll('#contenedor-sellos .sello[data-num]');
+      circulos.forEach(c => {
+        const num = parseInt(c.getAttribute('data-num'));
+        if (num <= sellos) {
+          c.classList.add('marcado');
+        } else {
+          c.classList.remove('marcado');
+        }
+      });
+
+      const msg = document.getElementById('mensaje-fidelidad');
+      if (sellos >= 6) {
+        msg.textContent = '¡Felicidades! Tienes un regalo listo en tu próxima compra.';
+        msg.style.color = '#9e2a52';
+      } else {
+        msg.textContent = `Llevas ${sellos} de 6 sellos.`;
+        msg.style.color = '#704855';
+      }
+    }
+
+    function verificarNip() {
+      const entrada = prompt("Ingresa el NIP del encargado:");
+      if (entrada === null) return false;
+      if (entrada === NIP_CORRECTO) {
+        return true;
+      } else {
+        alert("NIP incorrecto.");
+        return false;
+      }
+    }
+
+    function agregarSello() {
+      if (sellos >= 6) {
+        alert("Ya completaste los 6 sellos. Usa 'Canjear / Reiniciar' con el encargado.");
+        return;
+      }
+      if (verificarNip()) {
+        sellos++;
+        localStorage.setItem('sellosLuneBeauty', sellos);
+        actualizarTarjeta();
+      }
+    }
+
+    function reiniciarSellos() {
+      if (verificarNip()) {
+        sellos = 0;
+        localStorage.setItem('sellosLuneBeauty', sellos);
+        actualizarTarjeta();
+      }
+    }
+
+    actualizarTarjeta();
+
+    // --- SELECCIÓN DE PRODUCTOS ---
+    const checkboxes = document.querySelectorAll('.check-prod');
+    const textoSeleccion = document.getElementById('texto-seleccion');
+    const totalPedido = document.getElementById('total-pedido');
+
+    function obtenerSeleccion() {
+      const seleccionados = [];
+      let total = 0;
+
+      checkboxes.forEach(chk => {
+        if (chk.checked && !chk.disabled) {
+          const nombre = chk.getAttribute('data-nombre');
+          const precio = parseInt(chk.getAttribute('data-precio')) || 0;
+          seleccionados.push(`${nombre} ($${precio})`);
+          total += precio;
+        }
+      });
+
+      return { seleccionados, total };
+    }
+
+    function actualizarResumen() {
+      const { seleccionados, total } = obtenerSeleccion();
+      if (seleccionados.length === 0) {
+        textoSeleccion.textContent = "Ninguno todavía.";
+      } else {
+        textoSeleccion.textContent = seleccionados.join(", ");
+      }
+      totalPedido.textContent = total;
+    }
+
+    function limpiarSeleccion() {
+      checkboxes.forEach(chk => {
+        if (!chk.disabled) {
+          chk.checked = false;
+        }
+      });
+      actualizarResumen();
+    }
+
+    function enviarPorWhatsApp() {
+      const { seleccionados, total } = obtenerSeleccion();
+      if (seleccionados.length === 0) {
+        alert("Marca al menos un producto antes de enviar tu pedido.");
+        return;
+      }
+
+      const entrega = document.querySelector('input[name="entrega"]:checked').value;
+      const pago = document.querySelector('input[name="pago"]:checked').value;
+
+      const telefono = "522214285187";
+
+      const mensaje =
+        "Hola Lune Beauty.Co, me gustaría hacer el siguiente pedido:\n\n" +
+        seleccionados.map(item => `- ${item}`).join("\n") +
+        `\n\nTotal estimado: $${total}` +
+        `\nEntrega: ${entrega}` +
+        `\nMétodo de pago: ${pago}`;
+
+      const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank");
+    }
+
+    checkboxes.forEach(chk => {
+      chk.addEventListener('change', actualizarResumen);
+    });
+  </script>
+</body>
+</html>
